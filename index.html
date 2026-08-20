@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=230">
+
+<style>
+*{
+  box-sizing:border-box;
+  scrollbar-width:none;
+}
+
+html,body{
+  margin:0;
+  padding:0;
+  width:230px;
+  max-width:230px;
+  background:transparent!important;
+  color:#fff;
+  font-family:Arial,sans-serif;
+  overflow:hidden!important;
+}
+
+::-webkit-scrollbar{
+  width:0;
+  height:0;
+  display:none;
+}
+
+.card{
+  width:230px;
+  padding:9px;
+  margin-bottom:7px;
+  border-radius:13px;
+
+  background:rgba(255,255,255,.075);
+  border:1px solid rgba(255,255,255,.12);
+
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+
+.title{
+  font-size:11px;
+  font-weight:900;
+}
+
+.sub{
+  margin-top:2px;
+  font-size:6px;
+  opacity:.42;
+  letter-spacing:.7px;
+}
+
+.line{
+  height:1px;
+  margin:7px 0;
+  background:rgba(255,255,255,.1);
+}
+
+/* HEADER */
+
+.header{
+  text-align:center;
+}
+
+.logo{
+  width:55px;
+  height:55px;
+  object-fit:contain;
+}
+
+.club{
+  margin-top:4px;
+  font-size:16px;
+  font-weight:900;
+}
+
+.est{
+  margin-top:2px;
+  font-size:6px;
+  opacity:.4;
+}
+
+/* MEMBERS */
+
+.member{
+  display:flex;
+  align-items:center;
+  gap:7px;
+
+  margin-top:5px;
+  padding:6px;
+
+  border-radius:9px;
+  background:rgba(255,255,255,.045);
+}
+
+.avatar{
+  width:29px;
+  height:29px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.name{
+  font-size:8px;
+  font-weight:800;
+}
+
+.rating{
+  margin-top:2px;
+  font-size:6px;
+  opacity:.45;
+}
+
+/* CALENDAR */
+
+.month{
+  text-align:center;
+  margin:6px 0;
+
+  font-size:10px;
+  font-weight:900;
+}
+
+.week,.days{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:2px;
+}
+
+.week div{
+  text-align:center;
+  font-size:5px;
+  opacity:.4;
+}
+
+.day{
+  height:22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  position:relative;
+
+  border-radius:5px;
+  background:rgba(255,255,255,.035);
+
+  font-size:6px;
+}
+
+.today{
+  background:rgba(255,255,255,.18);
+  font-weight:900;
+}
+
+.event:after{
+  content:"";
+  position:absolute;
+  bottom:2px;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:#fff;
+}
+
+/* LINKS */
+
+.link{
+  display:block;
+
+  margin-top:4px;
+  padding:7px;
+
+  color:#fff;
+  text-decoration:none;
+
+  border-radius:8px;
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.06);
+
+  font-size:7px;
+  font-weight:800;
+}
+
+.link:hover{
+  background:rgba(255,255,255,.13);
+}
+
+/* BOOKS */
+
+.book{
+  display:flex;
+  gap:8px;
+
+  margin-top:6px;
+  padding:6px;
+
+  border-radius:10px;
+  background:rgba(255,255,255,.045);
+}
+
+.book img{
+  width:40px;
+  height:54px;
+  object-fit:cover;
+  border-radius:6px;
+}
+
+.book-name{
+  font-size:8px;
+  font-weight:800;
+}
+
+.book-text{
+  margin-top:4px;
+  font-size:6px;
+  opacity:.45;
+}
+
+.read{
+  display:inline-block;
+  margin-top:6px;
+  padding:5px 7px;
+
+  color:#fff;
+  text-decoration:none;
+
+  border-radius:6px;
+  background:rgba(255,255,255,.1);
+
+  font-size:6px;
+  font-weight:800;
+}
+
+/* MILESTONE */
+
+.big{
+  margin-top:5px;
+  font-size:20px;
+  font-weight:900;
+}
+
+.small{
+  font-size:6px;
+  opacity:.45;
+}
+
+.progress{
+  height:4px;
+  margin-top:7px;
+
+  border-radius:10px;
+  background:rgba(255,255,255,.08);
+}
+
+.fill{
+  width:1%;
+  height:100%;
+  border-radius:10px;
+  background:#fff;
+}
+
+/* INVITE */
+
+.invite{
+  text-align:center;
+}
+
+.invite-text{
+  margin-top:5px;
+  font-size:6px;
+  line-height:1.4;
+  opacity:.45;
+}
+
+.copy{
+  width:100%;
+  margin-top:7px;
+  padding:7px;
+
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:8px;
+
+  color:#fff;
+  background:rgba(255,255,255,.09);
+
+  font-size:6px;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.footer{
+  padding:7px;
+  text-align:center;
+  font-size:6px;
+  opacity:.3;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="card header">
+
+  <img
+    class="logo"
+    src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg">
+
+  <div class="club">Real Madrid CF.</div>
+
+  <div class="est">
+    CHESS.COM · EST. 2026
+  </div>
+
+</div>
+
+
+<!-- NEW ARRIVALS -->
+<div class="card">
+
+  <div class="title">⭐ New Arrivals</div>
+
+  <div class="sub">RECENTLY JOINED</div>
+
+  <div class="member">
+
+    <img
+      class="avatar"
+      src="https://www.chess.com/bundles/web/images/user-image.svg">
+
+    <div>
+      <div class="name">@RealMadridCF</div>
+      <div class="rating">Rapid: 1200 · ⏱ Just now</div>
+    </div>
+
+  </div>
+
+  <div class="member">
+
+    <img
+      class="avatar"
+      src="https://www.chess.com/bundles/web/images/user-image.svg">
+
+    <div>
+      <div class="name">New Member</div>
+      <div class="rating">Blitz: 1000 · ⏱ 1h ago</div>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- EVENT CALENDAR -->
+<div class="card">
+
+  <div class="title">📅 Event Calendar</div>
+
+  <div class="sub">AUTO SCHEDULE</div>
+
+  <div class="line"></div>
+
+  <div id="month" class="month"></div>
+
+  <div class="week">
+    <div>MON</div>
+    <div>TUE</div>
+    <div>WED</div>
+    <div>THU</div>
+    <div>FRI</div>
+    <div>SAT</div>
+    <div>SUN</div>
+  </div>
+
+  <div id="days" class="days"></div>
+
+</div>
+
+
+<!-- QUICK LINKS -->
+<div class="card">
+
+  <div class="title">⚡ Quick Links</div>
+
+  <div class="sub">NAVIGATE REAL MADRID CF.</div>
+
+  <a
+    class="link"
+    href="https://www.chess.com/club/real-madrid-cf"
+    target="_blank">
+    ♟ Club Home ›
+  </a>
+
+  <a
+    class="link"
+    href="https://www.chess.com/club/real-madrid-cf/join"
+    target="_blank">
+    👥 Join Club ›
+  </a>
+
+  <a
+    class="link"
+    href="https://www.chess.com/clubs/upcomingevents/real-madrid-cf"
+    target="_blank">
+    🎪 Upcoming Events ›
+  </a>
+
+  <a
+    class="link"
+    href="https://www.chess.com/forum"
+    target="_blank">
+    💬 Create Forum Topic ›
+  </a>
+
+</div>
+
+
+<!-- ĐỌC SÁCH -->
+<div class="card">
+
+  <div class="title">📚 Đọc Sách</div>
+
+  <div class="sub">CHESS LIBRARY</div>
+
+
+  <div class="book">
+
+    <img src="https://images.chesscomfiles.com/uploads/v1/images_users/tiny_mce/Aronole/phpZ3dl12.jpg">
+
+    <div>
+
+      <div class="book-name">
+        Chess Book 1
+      </div>
+
+      <div class="book-text">
+        Sách cờ vua
+      </div>
+
+      <a
+        class="read"
+        href="https://acrobat.adobe.com/"
+        target="_blank">
+        📖 ĐỌC NGAY
+      </a>
+
+    </div>
+
+  </div>
+
+
+  <div class="book">
+
+    <img src="https://images.chesscomfiles.com/uploads/v1/images_users/tiny_mce/Aronole/php2aaPk4.jpg">
+
+    <div>
+
+      <div class="book-name">
+        Chess Book 2
+      </div>
+
+      <div class="book-text">
+        Chiến thuật cờ vua
+      </div>
+
+      <a
+        class="read"
+        href="https://drive.google.com/"
+        target="_blank">
+        📖 ĐỌC NGAY
+      </a>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- MILESTONES -->
+<div class="card">
+
+  <div class="title">🎯 Club Milestones</div>
+
+  <div class="sub">GROWTH JOURNEY</div>
+
+  <div class="line"></div>
+
+  <div class="big" id="members">1</div>
+
+  <div class="small">
+    MEMBERS · NEXT GOAL 100
+  </div>
+
+  <div class="progress">
+    <div class="fill" id="fill"></div>
+  </div>
+
+</div>
+
+
+<!-- INVITE -->
+<div class="card invite">
+
+  <div class="title">
+    🤝 Invite Your Friends
+  </div>
+
+  <div class="invite-text">
+    Copy & share the link — grow the
+    Real Madrid CF. army.
+  </div>
+
+  <button class="copy" onclick="copyLink()">
+    ⚡ COPY INVITE LINK
+  </button>
+
+</div>
+
+
+<div class="footer">
+  Real Madrid CF.<br>
+  © 2026 · All Rights Reserved
+  <div id="clock"></div>
+</div>
+
+
+<script>
+
+/* CALENDAR */
+
+const now=new Date();
+
+const year=now.getFullYear();
+const month=now.getMonth();
+
+const months=[
+"January","February","March",
+"April","May","June",
+"July","August","September",
+"October","November","December"
+];
+
+document.getElementById("month")
+.textContent=months[month]+" "+year;
+
+let first=new Date(year,month,1).getDay();
+
+if(first===0) first=7;
+
+const total=
+new Date(year,month+1,0).getDate();
+
+const events=[5,12,26];
+
+const days=
+document.getElementById("days");
+
+for(let i=1;i<first;i++){
+
+  const d=document.createElement("div");
+
+  d.className="day";
+  d.style.opacity=".12";
+
+  days.appendChild(d);
+}
+
+for(let i=1;i<=total;i++){
+
+  const d=document.createElement("div");
+
+  d.className="day";
+  d.textContent=i;
+
+  if(i===now.getDate())
+    d.classList.add("today");
+
+  if(events.includes(i))
+    d.classList.add("event");
+
+  days.appendChild(d);
+}
+
+
+/* CLOCK */
+
+function clock(){
+
+  const d=new Date();
+
+  document.getElementById("clock")
+  .textContent=
+  d.toLocaleDateString("vi-VN")
+  +" · "+
+  d.toLocaleTimeString("vi-VN");
+
+}
+
+clock();
+
+setInterval(clock,1000);
+
+
+/* MEMBERS */
+
+const memberCount=1;
+
+document.getElementById("members")
+.textContent=memberCount;
+
+document.getElementById("fill")
+.style.width=
+Math.min(memberCount,100)+"%";
+
+
+/* COPY */
+
+function copyLink(){
+
+  navigator.clipboard.writeText(
+    "https://www.chess.com/club/real-madrid-cf/join"
+  );
+
+  const b=document.querySelector(".copy");
+
+  b.textContent="✓ COPIED!";
+
+  setTimeout(()=>{
+    b.textContent="⚡ COPY INVITE LINK";
+  },1500);
+
+}
+
+</script>
+
+</body>
+</html>
